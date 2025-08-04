@@ -1,0 +1,41 @@
+[gd_scene load_steps=5 format=3 uid="uid://co686jvtd8uj3"]
+
+[ext_resource type="Texture2D" uid="uid://bpowyg8kb64gx" path="res://plane.png" id="1_eea2c"]
+[ext_resource type="Texture2D" uid="uid://ds7w8pmi0hoyq" path="res://IMG_1335.png" id="2_shjmc"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_78xel"]
+radius = 4.0
+height = 16.0
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_3m8ne"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_eea2c")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_shjmc")
+}],
+"loop": true,
+"name": &"explosion",
+"speed": 5.0
+}]
+
+[node name="CharacterBody2D" type="CharacterBody2D"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+rotation = 1.5708
+shape = SubResource("CapsuleShape2D_78xel")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+sprite_frames = SubResource("SpriteFrames_3m8ne")
+animation = &"explosion"
+autoplay = "default"
+
+[node name="Camera2D" type="Camera2D" parent="."]

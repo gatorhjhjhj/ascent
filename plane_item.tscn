@@ -1,0 +1,17 @@
+[gd_scene load_steps=3 format=3 uid="uid://f0qqxsu6qupa"]
+
+[ext_resource type="Texture2D" uid="uid://bpowyg8kb64gx" path="res://plane.png" id="1_iy5jx"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_fs7og"]
+radius = 2.0
+height = 16.0
+
+[node name="plane" type="Area2D"]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture_filter = 1
+texture = ExtResource("1_iy5jx")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+rotation = 1.5708
+shape = SubResource("CapsuleShape2D_fs7og")

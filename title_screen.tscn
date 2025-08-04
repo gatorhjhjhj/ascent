@@ -1,0 +1,53 @@
+[gd_scene load_steps=5 format=3 uid="uid://cd6ki7teot1yf"]
+
+[ext_resource type="Texture2D" uid="uid://c65huqnkx0mah" path="res://titel image.png" id="1_oiu1l"]
+[ext_resource type="Script" uid="uid://cnpwqngle53c" path="res://button.gd" id="2_bsj32"]
+[ext_resource type="Texture2D" uid="uid://bu5yidjsytj0p" path="res://sun.png" id="2_xwa11"]
+[ext_resource type="Texture2D" uid="uid://n4x8anqr47y0" path="res://play buttpng.png" id="4_gi25o"]
+
+[node name="Node" type="Node"]
+
+[node name="TextureRect3" type="TextureRect" parent="."]
+texture_filter = 1
+offset_left = -204.0
+offset_top = 22.0
+offset_right = 510.0
+offset_bottom = 736.0
+texture = ExtResource("2_xwa11")
+expand_mode = 1
+
+[node name="TextureRect4" type="TextureRect" parent="TextureRect3"]
+texture_filter = 1
+layout_mode = 0
+offset_top = 217.0
+offset_right = 714.0
+offset_bottom = 931.0
+texture = ExtResource("2_xwa11")
+expand_mode = 1
+flip_v = true
+
+[node name="TextureRect" type="TextureRect" parent="."]
+texture_filter = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_oiu1l")
+
+[node name="Button" type="Button" parent="."]
+texture_filter = 1
+offset_left = 597.0
+offset_top = 332.0
+offset_right = 1132.0
+offset_bottom = 511.0
+scale = Vector2(0.971442, 1.07812)
+text = "
+"
+icon = ExtResource("4_gi25o")
+flat = true
+icon_alignment = 1
+expand_icon = true
+script = ExtResource("2_bsj32")
+
+[connection signal="pressed" from="Button" to="Button" method="_on_pressed"]

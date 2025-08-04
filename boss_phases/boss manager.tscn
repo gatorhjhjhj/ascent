@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3 uid="uid://ynyx76ru70g1"]
+
+[ext_resource type="Script" uid="uid://bxjw7ulnt6xc1" path="res://boss_phases/boss_manager.gd" id="1_spnii"]
+[ext_resource type="AudioStream" uid="uid://bqgoo08sux2kv" path="res://FINAL STAND - Powerful Dramatic Music  Dark Battle Orchestral Epic Music Mix - Atom Music Audio.mp3" id="2_ud43d"]
+
+[node name="Node" type="Node"]
+script = ExtResource("1_spnii")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("2_ud43d")

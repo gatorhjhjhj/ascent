@@ -1,0 +1,48 @@
+[gd_scene load_steps=3 format=3 uid="uid://b3r8ympxurnd3"]
+
+[ext_resource type="FontFile" uid="uid://d3n152by8xfej" path="res://pixeloid-font/pixels.ttf" id="1_8v4gx"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fw3yl"]
+bg_color = Color(0, 0, 0, 1)
+
+[node name="Panel" type="Panel"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_fw3yl")
+
+[node name="Label2" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -112.0
+offset_bottom = -12.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("1_8v4gx")
+theme_override_font_sizes/font_size = 100
+text = "Thanks For Playing!!"
+horizontal_alignment = 1
+
+[node name="Label3" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = 7.0
+offset_bottom = 219.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("1_8v4gx")
+theme_override_font_sizes/font_size = 40
+text = "A Game By APSG Studios:
+Gautham Raman
+Paarth Gupta
+Atif Khan
+Sahib Singh"
+horizontal_alignment = 1

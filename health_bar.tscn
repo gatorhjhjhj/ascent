@@ -1,0 +1,113 @@
+[gd_scene load_steps=14 format=3 uid="uid://dxw8555ytkc7e"]
+
+[ext_resource type="Texture2D" uid="uid://1wetnvjiuhe4" path="res://0%.png" id="1_ntwrh"]
+[ext_resource type="Texture2D" uid="uid://c646jmi574em7" path="res://10%.png" id="2_jmum2"]
+[ext_resource type="Texture2D" uid="uid://ce1ykekqob4qu" path="res://100%.png" id="3_qdrdm"]
+[ext_resource type="Texture2D" uid="uid://bwhcuelc4d6mu" path="res://20%.png" id="4_fhm64"]
+[ext_resource type="Texture2D" uid="uid://c2ndyxtjat1es" path="res://30%.png" id="5_s4xdw"]
+[ext_resource type="Texture2D" uid="uid://b10ksv5ok0ibv" path="res://40%.png" id="6_8mdes"]
+[ext_resource type="Texture2D" uid="uid://8ugfeox8cpix" path="res://50%.png" id="7_3wqqq"]
+[ext_resource type="Texture2D" uid="uid://bevu8unhvfhk0" path="res://60%.png" id="8_ix3hd"]
+[ext_resource type="Texture2D" uid="uid://ghbuskiqnsx5" path="res://70%.png" id="9_4v5se"]
+[ext_resource type="Texture2D" uid="uid://b2foldpdv4of8" path="res://80%.png" id="10_a3o7x"]
+[ext_resource type="Texture2D" uid="uid://drxvvu2nvraws" path="res://90%.png" id="11_hllma"]
+[ext_resource type="Script" uid="uid://1hwsp0kyrkjk" path="res://health_bar.gd" id="12_68v2f"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_nbwlx"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_ntwrh")
+}],
+"loop": true,
+"name": &"0",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_jmum2")
+}],
+"loop": true,
+"name": &"1",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_qdrdm")
+}],
+"loop": true,
+"name": &"10",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_fhm64")
+}],
+"loop": true,
+"name": &"2",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_s4xdw")
+}],
+"loop": true,
+"name": &"3",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_8mdes")
+}],
+"loop": true,
+"name": &"4",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_3wqqq")
+}],
+"loop": true,
+"name": &"5",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("8_ix3hd")
+}],
+"loop": true,
+"name": &"6",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("9_4v5se")
+}],
+"loop": true,
+"name": &"7",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("10_a3o7x")
+}],
+"loop": true,
+"name": &"8",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("11_hllma")
+}],
+"loop": true,
+"name": &"9",
+"speed": 5.0
+}]
+
+[node name="health bar" type="AnimatedSprite2D"]
+texture_filter = 1
+position = Vector2(1, 1)
+sprite_frames = SubResource("SpriteFrames_nbwlx")
+animation = &"10"
+autoplay = "10"
+script = ExtResource("12_68v2f")

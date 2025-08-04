@@ -1,0 +1,71 @@
+[gd_scene load_steps=6 format=3 uid="uid://citjb5qmyo428"]
+
+[ext_resource type="FontFile" uid="uid://d3n152by8xfej" path="res://pixeloid-font/pixels.ttf" id="1_nci3a"]
+[ext_resource type="Script" uid="uid://bin0f30qduhsq" path="res://text_boxes/opening_story.gd" id="2_03hiu"]
+[ext_resource type="AudioStream" uid="uid://l42jbp4b4fwv" path="res://pixeloid-font/blipSelect.mp3" id="3_03p4j"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fw3yl"]
+bg_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6vft4"]
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 1, 1, 1)
+
+[node name="Panel" type="Panel"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_fw3yl")
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 66.0
+offset_top = 48.0
+offset_right = -66.0
+offset_bottom = -48.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("1_nci3a")
+theme_override_font_sizes/font_size = 33
+text = "The date is September 27th, 2012. You are in the USA. Your name is Marvin. Your brother is called Birk, and is a die-hard Chargers fan. On the 23rd, they lost 27-3 against the Falcons. Birk had made a $10 000 bet on this game at a pub. On the 24th, he realised that guy he made a bet with, a 40 year old Mexican man, was a leader of a local gang. He spent the 25th and 26th avoiding that gang, and told you what had happened. At 5 am today, he was taken from his apartment, and driven to a warehouse. The gang had then said they would kill him if you didn’t pay back his bet. They then sent the address. You have to get there in 2 hours before they kill him. The gang is swarming the streets, and if they catch you, you will have to pay them 10 grand. So you go on the rooftops. 
+
+GO!!"
+autowrap_mode = 2
+script = ExtResource("2_03hiu")
+
+[node name="LetterSound" type="AudioStreamPlayer2D" parent="Label"]
+stream = ExtResource("3_03p4j")
+
+[node name="Panel" type="Panel" parent="."]
+layout_mode = 0
+offset_left = 559.0
+offset_top = 559.0
+offset_right = 1057.0
+offset_bottom = 599.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_6vft4")
+
+[node name="Label2" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.847
+anchor_top = 0.897
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -414.744
+offset_top = -17.256
+offset_right = 66.136
+offset_bottom = 12.624
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_fonts/font = ExtResource("1_nci3a")
+theme_override_font_sizes/font_size = 33
+text = "Press Space to skip and finish"

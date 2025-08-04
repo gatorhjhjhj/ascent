@@ -1,0 +1,44 @@
+[gd_scene load_steps=6 format=3 uid="uid://on0xlqt3xpi4"]
+
+[ext_resource type="Script" uid="uid://dwnqmmlpu47eg" path="res://car.gd" id="1_nq84b"]
+[ext_resource type="Texture2D" uid="uid://c0s1j2m7fj60j" path="res://car.png" id="2_6beh5"]
+[ext_resource type="Texture2D" uid="uid://ds7w8pmi0hoyq" path="res://IMG_1335.png" id="3_vdhhg"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_138ly"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_6beh5")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_vdhhg")
+}],
+"loop": true,
+"name": &"explosion",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_awoug"]
+radius = 7.0
+height = 20.0
+
+[node name="CharacterBody2D" type="CharacterBody2D"]
+script = ExtResource("1_nq84b")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+scale = Vector2(1.375, 1.375)
+sprite_frames = SubResource("SpriteFrames_138ly")
+autoplay = "default"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CapsuleShape2D_awoug")
+one_way_collision_margin = 0.0
+
+[node name="Camera2D" type="Camera2D" parent="."]
+offset = Vector2(0, -100)

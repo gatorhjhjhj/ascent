@@ -1,0 +1,47 @@
+[gd_scene load_steps=5 format=3 uid="uid://2hl6o31uba3g"]
+
+[ext_resource type="Texture2D" uid="uid://b1m1cfywoj1wj" path="res://laser.png" id="1_6pxb0"]
+[ext_resource type="Shader" uid="uid://cla4ayfylxn3s" path="res://laser.gdshader" id="2_ovxuq"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_urab8"]
+size = Vector2(40, 1363)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ktkca"]
+shader = ExtResource("2_ovxuq")
+shader_parameter/fade_start = 0.0
+shader_parameter/fade_end = 1.0
+
+[node name="laser" type="Area2D"]
+rotation = 1.5708
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 682.5)
+shape = SubResource("RectangleShape2D_urab8")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+texture_filter = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = 33.0
+offset_right = 20.0
+offset_bottom = 1364.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_6pxb0")
+
+[node name="TextureRect2" type="TextureRect" parent="."]
+texture_filter = 1
+material = SubResource("ShaderMaterial_ktkca")
+anchors_preset = -1
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_right = 20.0
+offset_bottom = 33.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_6pxb0")

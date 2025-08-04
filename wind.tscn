@@ -1,0 +1,26 @@
+[gd_scene load_steps=4 format=3 uid="uid://bbubjtpmhypra"]
+
+[ext_resource type="Texture2D" uid="uid://blhmsavamvd3s" path="res://fan wind.png" id="1_2hcre"]
+[ext_resource type="Script" uid="uid://ct1nvw0fg64mf" path="res://wind.gd" id="1_g7rgo"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bl7qc"]
+size = Vector2(15, 112)
+
+[node name="Area2D2" type="Area2D"]
+scale = Vector2(3, 3)
+script = ExtResource("1_g7rgo")
+
+[node name="Sprite2D" type="TextureRect" parent="."]
+texture_filter = 1
+offset_left = -8.0
+offset_top = -104.0
+offset_right = 8.0
+offset_bottom = 7.0
+texture = ExtResource("1_2hcre")
+stretch_mode = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0.5, -48)
+shape = SubResource("RectangleShape2D_bl7qc")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

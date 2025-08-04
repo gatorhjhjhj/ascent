@@ -1,0 +1,69 @@
+[gd_scene load_steps=6 format=3 uid="uid://d1qh23j8wye7n"]
+
+[ext_resource type="FontFile" uid="uid://d3n152by8xfej" path="res://pixeloid-font/pixels.ttf" id="1_y5cae"]
+[ext_resource type="Script" uid="uid://pthv4orgux1f" path="res://text_boxes/ending_text.gd" id="2_poh0t"]
+[ext_resource type="AudioStream" uid="uid://l42jbp4b4fwv" path="res://pixeloid-font/blipSelect.mp3" id="3_upoiq"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fw3yl"]
+bg_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6vft4"]
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 1, 1, 1)
+
+[node name="Panel" type="Panel"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_fw3yl")
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 66.0
+offset_top = 48.0
+offset_right = -66.0
+offset_bottom = -48.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("1_y5cae")
+theme_override_font_sizes/font_size = 32
+text = "You crouch behind a crate, lasers still humming around you. The gang leader paces just beyond a low wall, smug and unbothered. Your heart pounds, but you grit your teeth and leap over the barrier. He barely turns before your fist slams into his face, sending him stumbling back. Seizing the moment, you rip the cane from his grip and swing it with everything you’ve got. The crack echoes through the warehouse as it connects with his skull—he drops, unconscious or worse. Breathing hard, you search the warehouse, pushing through crates and dim corridors until you find Birk—tied up, bruised, thinner than you remember, but alive. He looks up weakly and gives the faintest nod. You cut him loose and carry him out, past the fallen boss, through the still-locked gate you force open. You lay him gently in the passenger seat of the car and drive home, the night finally still."
+autowrap_mode = 2
+script = ExtResource("2_poh0t")
+
+[node name="LetterSound" type="AudioStreamPlayer2D" parent="Label"]
+stream = ExtResource("3_upoiq")
+
+[node name="Panel" type="Panel" parent="."]
+layout_mode = 0
+offset_left = 559.0
+offset_top = 559.0
+offset_right = 1057.0
+offset_bottom = 599.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_6vft4")
+
+[node name="Label2" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.847
+anchor_top = 0.897
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -414.744
+offset_top = -17.256
+offset_right = 66.136
+offset_bottom = 12.624
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_fonts/font = ExtResource("1_y5cae")
+theme_override_font_sizes/font_size = 33
+text = "Press Space to skip and finish"

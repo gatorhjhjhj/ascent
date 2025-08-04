@@ -1,0 +1,72 @@
+[gd_scene load_steps=11 format=3 uid="uid://d22olqb4vui5c"]
+
+[ext_resource type="Script" uid="uid://v7adfaqi4jj2" path="res://character_body_2d_floating.gd" id="1_86bte"]
+[ext_resource type="Texture2D" uid="uid://cpluecd8cmrr2" path="res://Marvin walk 1.png" id="1_fdgbj"]
+[ext_resource type="Texture2D" uid="uid://07je2tnbovou" path="res://Marvin walk 2.png" id="2_7yms5"]
+[ext_resource type="Texture2D" uid="uid://24rgptvelkna" path="res://Marvin walk 3.png" id="3_8m7s8"]
+[ext_resource type="Texture2D" uid="uid://bghjrpaohawlq" path="res://Marvin walk 4.png" id="4_nhe5a"]
+[ext_resource type="Texture2D" uid="uid://jdfmyhn3uc45" path="res://Marvin idle 1.png" id="6_i1aiv"]
+[ext_resource type="Texture2D" uid="uid://dd51lht4ebng3" path="res://Marvin idle 2.png" id="7_2np16"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_cfmyy"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_fdgbj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_7yms5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_8m7s8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_nhe5a")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_i1aiv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_2np16")
+}],
+"loop": true,
+"name": &"run",
+"speed": 4.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_2jybh"]
+radius = 6.0
+height = 14.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_5vru1"]
+radius = 6.0
+height = 14.0
+
+[node name="CharacterBody2D" type="CharacterBody2D"]
+motion_mode = 1
+script = ExtResource("1_86bte")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+sprite_frames = SubResource("SpriteFrames_cfmyy")
+animation = &"run"
+autoplay = "run"
+frame_progress = 0.18114
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 1)
+shape = SubResource("CapsuleShape2D_2jybh")
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(0, 1)
+shape = SubResource("CapsuleShape2D_5vru1")
+
+[connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]
+[connection signal="area_exited" from="Area2D" to="." method="_on_area_2d_area_exited"]
